@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Network Viewer</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🌐</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌐</span>
+      <div>
+        <h1>Office Network Viewer</h1>
+        <p class="subtitle">โปรแกรมดูเครือข่ายสำนักงาน · ITAMS</p>
+      </div>
+    </div>
+    <div class="scan-controls">
+      <input id="cidr" type="text" placeholder="192.168.1.0/24" title="ช่วงเครือข่าย (CIDR)">
+      <button id="scanBtn" class="btn btn-primary">🔍 สแกนเครือข่าย</button>
+    </div>
+  </header>
+
+  <div id="progress" class="progress hidden">
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    <span id="progressText" class="progress-text"></span>
+  </div>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="ค้นหา IP, ชื่อโฮสต์, MAC, ผู้ผลิต...">
+    <select id="typeFilter">
+      <option value="">ทุกชนิดอุปกรณ์</option>
+    </select>
+    <select id="statusFilter">
+      <option value="">ทุกสถานะ</option>
+      <option value="online">ออนไลน์</option>
+      <option value="offline">ออฟไลน์</option>
+    </select>
+    <span class="spacer"></span>
+    <span id="lastScan" class="last-scan"></span>
+  </section>
+
+  <main>
+    <table class="device-table" id="deviceTable">
+      <thead>
+        <tr>
+          <th data-sort="ip">IP Address</th>
+          <th data-sort="hostname">ชื่อโฮสต์</th>
+          <th data-sort="mac">MAC Address</th>
+          <th data-sort="vendor">ผู้ผลิต</th>
+          <th data-sort="device_type">ชนิด</th>
+          <th data-sort="open_ports">บริการ / พอร์ต</th>
+          <th data-sort="response_ms">ตอบสนอง</th>
+          <th data-sort="is_online">สถานะ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="deviceBody"></tbody>
+    </table>
+    <div id="empty" class="empty hidden">
+      <p>ยังไม่มีข้อมูลอุปกรณ์ กดปุ่ม "สแกนเครือข่าย" เพื่อเริ่มค้นหา</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Office Network Viewer v1.0 · standard-library only</span>
+    <span id="localIp"></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
